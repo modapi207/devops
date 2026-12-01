@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/modapi207/guestbook:v1
+          image: ghcr.io/modapi207/guestbook:1a0747c
           ports:
             - containerPort: 5000
           envFrom:
