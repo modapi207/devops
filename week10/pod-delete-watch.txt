@@ -1,0 +1,9 @@
+$ kubectl get pods -w        (다른 터미널에서 kubectl delete pod guestbook-c4699565d-4q2cr 실행)
+guestbook-c4699565d-4q2cr   1/1     Terminating         1 (116m ago)   6d8h
+guestbook-c4699565d-4q2cr   1/1     Terminating         1 (116m ago)   6d8h
+guestbook-c4699565d-c47ht   0/1     Pending             0              0s
+guestbook-c4699565d-c47ht   0/1     Pending             0              0s
+guestbook-c4699565d-c47ht   0/1     ContainerCreating   0              0s
+guestbook-c4699565d-c47ht   0/1     ContainerCreating   0              2s
+guestbook-c4699565d-c47ht   1/1     Running             0              3s
+guestbook-c4699565d-4q2cr   0/1     Error               1 (117m ago)   6d8h
