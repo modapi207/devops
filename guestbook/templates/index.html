@@ -3,33 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title }} v2</title>
+  <title>{{ title }}</title>
   <style>
-    :root { --brand: {{ color }}; }
+    :root { --brand: {{ color }}; --cream: #fdf6ec; --paper: #fffaf2; --ink: #4b3b2f; --stitch: #e6d3b8; }
     * { box-sizing: border-box; }
-    body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-           background: #f5f6f8; margin: 0; padding: 40px 16px; color: #222; }
+    body { font-family: "Gowun Dodum", "Noto Sans KR", "Malgun Gothic", sans-serif;
+           background-color: var(--cream);
+           background-image: radial-gradient(var(--stitch) 1.2px, transparent 1.2px);
+           background-size: 22px 22px;
+           margin: 0; padding: 48px 16px; color: var(--ink); line-height: 1.6; }
     .wrap { max-width: 640px; margin: 0 auto; }
-    h1 { color: var(--brand); margin: 0 0 4px; }
-    .meta { font-size: 13px; color: #777; margin-bottom: 24px; }
-    .badge { display: inline-block; background: var(--brand); color: #fff;
-             padding: 2px 8px; border-radius: 10px; font-size: 12px; margin-right: 6px; }
-    .card { background: #fff; border-radius: 10px; padding: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 16px; }
-    input, textarea { width: 100%; padding: 10px; margin-bottom: 8px;
-                      border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
-    button { background: var(--brand); color: #fff; border: 0; padding: 10px 20px;
-             border-radius: 6px; font-size: 14px; cursor: pointer; }
-    .entry { border-bottom: 1px solid #eee; padding: 12px 0; }
+    h1 { font-family: "Gowun Batang", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+         color: var(--brand); margin: 0 0 6px; font-size: 30px; letter-spacing: -0.5px; }
+    .meta { font-size: 13px; color: #8a7461; margin-bottom: 26px; }
+    .badge { display: inline-block; background: var(--paper); color: var(--brand);
+             border: 1.5px solid var(--brand); padding: 2px 10px; border-radius: 999px;
+             font-size: 12px; margin-right: 6px; }
+    .card { background: var(--paper); border: 2px dashed var(--stitch); border-radius: 18px;
+            padding: 22px; box-shadow: 0 6px 16px rgba(120, 85, 50, .10); margin-bottom: 18px; }
+    input, textarea { width: 100%; padding: 11px 12px; margin-bottom: 10px; font-size: 14px;
+                      font-family: inherit; color: var(--ink); background: #fff;
+                      border: 1.5px solid var(--stitch); border-radius: 12px; outline: none; }
+    input:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(181, 131, 90, .18); }
+    button { background: var(--brand); color: #fff; border: 0; padding: 10px 22px;
+             border-radius: 999px; font-size: 14px; font-family: inherit; cursor: pointer;
+             box-shadow: 0 3px 8px rgba(120, 85, 50, .25); transition: transform .12s ease; }
+    button:hover { transform: translateY(-1px); }
+    .entry { border-bottom: 2px dotted var(--stitch); padding: 14px 0; }
     .entry:last-child { border-bottom: 0; }
-    .entry .who { font-weight: 600; color: var(--brand); }
-    .entry .when { font-size: 12px; color: #999; margin-left: 6px; }
-    .empty { color: #999; text-align: center; padding: 20px 0; }
+    .entry .who { font-weight: 700; color: var(--brand); }
+    .entry .when { font-size: 12px; color: #a8927c; margin-left: 6px; }
+    .empty { color: #a8927c; text-align: center; padding: 22px 0; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>{{ title }} v2</h1>
+    <h1>{{ title }}</h1>
     <div class="meta">
       <span class="badge">저장소: {{ storage }}</span>
       <span class="badge">Pod/Host: {{ hostname }}</span>
@@ -39,7 +48,7 @@
     <div class="card">
       <form action="/add" method="post">
         <input name="name" placeholder="이름은 여기에" maxlength="20">
-        <textarea name="message" placeholder="한마디를 남겨주세요" rows="2" maxlength="200"></textarea>
+        <textarea name="message" placeholder="따뜻한 한마디를 남겨주세요" rows="2" maxlength="200"></textarea>
         <button type="submit">남기기</button>
       </form>
     </div>
@@ -54,7 +63,7 @@
           </div>
         {% endfor %}
       {% else %}
-        <div class="empty">첫 글의 주인공이 되어주세요!</div>
+        <div class="empty">첫 글의 주인공이 되어주세요 ☕</div>
       {% endif %}
     </div>
   </div>
